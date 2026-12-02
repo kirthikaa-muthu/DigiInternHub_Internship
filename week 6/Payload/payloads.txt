@@ -1,0 +1,7 @@
+Payload | Vulnerability | DVWA Level | Result
+1' OR '1'='1' # | SQL Injection | Low | Tested in SQLi request; HTTP 200 response observed. Add the exact page-level outcome from your evidence.
+<script>alert('XSS')</script> | Reflected XSS | Low | JavaScript alert displayed; reflected XSS confirmed.
+<script>alert('Stored XSS')</script> | Stored XSS | Low | Alert displayed after guestbook submission; stored XSS confirmed.
+127.0.0.1; whoami | Command Injection | Low | Command injection page returned ping output and additional command output (www-data shown).
+upload-test.txt (text file) | File Upload | Low | File uploaded successfully; DVWA displayed the upload path.
+admin / wrongpassword | Brute Force | Low | Login attempt returned “Username and/or password incorrect”; unsuccessful attempt.
