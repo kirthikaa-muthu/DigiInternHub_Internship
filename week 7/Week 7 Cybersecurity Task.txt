@@ -1,0 +1,157 @@
+====================================================
+WEEK 7 - BURP SUITE WEB APPLICATION TESTING
+====================================================
+
+GOAL:
+Use Burp Suite Community as the main web testing tool and write a VAPT-style report.
+
+WHAT YOU WILL LEARN:
+Proxy setup and interception, scope and site map, Repeater, Intruder, Decoder, directory and endpoint discovery, IDOR and access control testing, and writing professional findings.
+
+----------------------------------------------------
+THEORETICAL PART:
+----------------------------------------------------
+Prepare a well-structured document answering all these questions in your own words. Use bullet points and tables for answering the questions and name the folder as either "Notes". Save every question-answer in a different file (separately).
+
+1. How does an intercepting proxy work? How does HTTPS interception use the Burp CA certificate, and how do you point a browser at 127.0.0.1:8080?
+2. Burp modules (Proxy, Target, Repeater, Intruder, Decoder, Comparer, Sequencer, Logger): create a table of Module | Purpose | One Example Use. Note the Community limits (throttled Intruder, no scanner, no Discover Content).
+3. HTTP in depth: methods, status codes, headers, cookies (HttpOnly, Secure, SameSite), CORS and content types. Create a table of Status Code | Meaning | Security Implication for at least 10 codes.
+4. Recon and mapping: passive vs active, robots.txt, sitemap.xml, JavaScript files, parameters and hidden fields.
+5. Directory and endpoint discovery: how wordlists work (SecLists), ffuf vs gobuster vs dirsearch, and why you rate-limit scans.
+6. Intruder attack types (Sniper, Battering ram, Pitchfork, Cluster bomb): explain each with one example.
+7. Broken access control and IDOR: how to test by changing IDs, roles and HTTP methods. Map this to MITRE ATT&CK T1078 (Valid Accounts) and explain the detection opportunities.
+8. Anatomy of a professional finding: title, severity and CVSS, affected URL and parameter, description, proof-of-concept steps, evidence, impact, remediation, references. Create a template with all required fields.
+
+----------------------------------------------------
+LAB PART:
+----------------------------------------------------
+
+PortSwigger Web Security Academy (fully free):
+- Getting Started with Burp Suite — https://portswigger.net/web-security/getting-started-with-burp-suite
+  - Access control (2 labs) — https://portswigger.net/web-security/access-control
+  - Authentication (2 labs) — https://portswigger.net/web-security/authentication
+  - File path traversal (1 lab) — https://portswigger.net/web-security/file-path-traversal
+  - OS command injection (1 lab) — https://portswigger.net/web-security/os-command-injection (Optional)
+
+Prepare a writeup document separately for each lab and name the folder as "Writeups".
+
+TryHackMe (Free Rooms — confirm free before starting):
+- Burp Suite: Repeater — https://tryhackme.com/room/burpsuiterepeater
+
+Practice Targets (all free):
+- OWASP Juice Shop — https://github.com/juice-shop/juice-shop (run with Docker or Node)
+- DVWA — https://github.com/digininja/DVWA
+- TestPHP — http://testphp.vulnweb.com/ (light, non-disruptive testing only)
+
+----------------------------------------------------
+HANDS-ON TASKS:
+----------------------------------------------------
+
+1. Setup and Interception:
+Install Burp Suite Community, configure the browser proxy (FoxyProxy is free), install the CA certificate and intercept the DVWA login request. Screenshot the Proxy tab and HTTP history.
+
+Document the setup steps and the certificate installation process.
+
+2. Recon and Mapping:
+Build the site map for Juice Shop and TestPHP. List endpoints, parameters, cookies and response headers, and note the technology stack.
+
+Take screenshots of the site map and HTTP history. Document at least 5 endpoints and 3 parameters per target.
+
+3. Vulnerability Testing:
+Find and confirm at least 3 working vulnerabilities (for example SQL injection login bypass, reflected XSS, IDOR or broken access control, weak cookie flags). Use Repeater to prove each one and Intruder for at least one payload run. Screenshot the Proxy, Repeater and Intruder tabs.
+
+For each vulnerability, document:
+- Vulnerability type
+- Affected URL and parameter
+- Payload used
+- Repeater request and response (screenshot)
+- Intruder attack type and result (screenshot, for at least one)
+- Impact
+- CVSS v3.1 score
+- Remediation
+
+Save screenshots in the "Findings/Burp Screenshots" folder.
+
+4. Directory and Endpoint Discovery:
+Run ffuf or gobuster with a SecLists wordlist against Juice Shop and DVWA. Compare the results with the Burp site map and list hidden endpoints (for example /ftp in Juice Shop).
+
+Document the wordlist used, the command, and the discovered endpoints. Take screenshots.
+
+5. VAPT-Style Report:
+Produce a 12-15 page PDF with the following sections:
+- Executive Summary
+- Scope and Rules of Engagement
+- Methodology
+- Tools Used
+- Findings (with CVSS, evidence, and remediation)
+- Risk Summary Chart
+- Conclusion
+- Appendix
+
+Also prepare an 8-10 slide presentation.
+
+Save the report and presentation in the "VAPT Report" folder.
+
+6. Cheat Sheet:
+Create a table titled "HTTP Header or Status Code - Security Meaning - What to Test" with at least 15 entries.
+
+Save it in the "Cheat Sheet" folder.
+
+----------------------------------------------------
+ADVANCED EXTENSION (OPTIONAL):
+----------------------------------------------------
+- Use Burp Intruder with a Pitchfork attack against a login form and document the rate-limiting behaviour.
+- Write a detection note for one broken access control finding: how would this appear in web server logs, and what SIEM query would detect it?
+- Explore Burp Decoder and Comparer to analyze an encoded payload and a modified response.
+
+----------------------------------------------------
+LINKEDIN:
+----------------------------------------------------
+- Concept post: "Five things Burp Repeater teaches you about how websites trust user input" — 5 points in your own words.
+- Weekly post: Proxy, Repeater and Intruder screenshots plus one finding, tagging DG Interns Hub.
+
+----------------------------------------------------
+SUBMISSION FORMAT:
+----------------------------------------------------
+Create a folder named "DG Interns HUB" in your system or Google Drive of the internship email you created. Add the Week 7 folder into it. Submit either the Google Drive link or the folder shared link.
+
+WEEK 7 FOLDER STRUCTURE:
+DG Interns Hub
+	|
+	|-- Week 7
+	|	|
+	|	|-- Notes Folder (Including all theoretical question answers into separate files)
+	|	|-- Writeups Folder (Including every PortSwigger lab and TryHackMe room writeup)
+	|	|-- Findings Folder (Including screenshots of Proxy, Repeater, Intruder, site map, and ffuf/gobuster output)
+	|	|-- Burp Screenshots Folder (Proxy, Repeater, Intruder tabs inside Findings)
+	|	|-- VAPT Report Folder (The 12-15 page report and 8-10 slide presentation)
+	|	|-- Cheat Sheet Folder (HTTP Header/Status Code - Security Meaning - What to Test table)
+	|	|-- Pdf Report of your weekly work
+	|	|-- Presentation Report of your weekly work
+	|	|-- Readme File (showing your whole week into a structured format)
+
+----------------------------------------------------
+HOW IT CONNECTS:
+----------------------------------------------------
+Week 6 introduced the VAPT methodology and DVWA testing. Week 7 deepens the web testing skills with Burp Suite and professional reporting. Week 8 combines network pentesting with purple-team detection.
+
+----------------------------------------------------
+IMPORTANT DATES:
+----------------------------------------------------
+- Submission Form will be shared on 4th December 2026.
+- Submission Deadline: 6th December 2026 11:59pm
+  No submissions will be counted after this.
+
+----------------------------------------------------
+EVALUATION:
+----------------------------------------------------
+Evaluation will be counted on Concept clarity, Practical execution, Report quality, LinkedIn activity.
+
+----------------------------------------------------
+RULES:
+----------------------------------------------------
+- No late submission
+- No plagiarism
+- Use only free tools
+- Only test applications on your Host-only network or explicitly authorized public targets (TestPHP light testing only)
+- Never expose deliberately vulnerable VMs to the internet
